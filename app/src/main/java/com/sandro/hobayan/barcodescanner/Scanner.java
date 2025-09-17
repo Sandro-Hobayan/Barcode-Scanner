@@ -11,14 +11,14 @@ import com.journeyapps.barcodescanner.CaptureActivity;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
-public class Scan extends AppCompatActivity {
+public class Scanner extends AppCompatActivity {
 
     Button scanButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.scanner);
 
         scanButton = findViewById(R.id.scan_button);
         scanButton.setOnClickListener(v -> startScanning());
@@ -37,7 +37,7 @@ public class Scan extends AppCompatActivity {
             new ScanContract(),
             result -> {
                 if (result.getContents() != null) {
-                    Toast.makeText(Scan.this, "Scanned: " + result.getContents(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(Scanner.this, "Scanned: " + result.getContents(), Toast.LENGTH_LONG).show();
                 }
             }
     );
